@@ -3,14 +3,35 @@
     <div class="offers__container">
       <h4 class="offers__title">я хочу:</h4>
       <div class="offers__wrapper">
-        <button type="button" class="offers__btn btn btn--red">
+       
+        <button 
+          type="button" 
+          class="offers__btn btn btn--red"
+          @click="openPopup"
+        >
           Провести мероприятие
         </button>
         <button type="button" class="offers__btn btn">Стать арендатором</button>
       </div>
     </div>
+
+   
+    <ModalWindow
+      name="getOffer"
+      :title="'Заполните форму<br />и мы подберем площадку'"
+    >
+    
+    </ModalWindow>
   </section>
 </template>
+
+<script setup>
+  const store = useStore();
+
+  const openPopup = () => {
+    store.openModal("getOffer");
+  };
+</script>
 
 <style lang="less">
   .offers {

@@ -10,19 +10,19 @@
   </div>
 </template>
 
-
 <script setup>
-const store = useStore();
+  const store = useStore();
 
   useHead({
     htmlAttrs: {
       lang: () => "ru",
     },
     bodyAttrs: {
-    class: {
-      "overflow-nav": () => store.navActive
-    }
-  },
+      class: {
+        "overflow-nav": () => store.navActive,
+        overflow: () => store.getModal, // <-- Добавлена эта строка
+      },
+    },
     title: "Lenni Art",
     meta: [
       {
@@ -76,31 +76,35 @@ const store = useStore();
     ],
   });
 </script>
+
 <style lang="less">
-.app {
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
-  padding-top: 147px;
+  .app {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    padding-top: 147px;
 
-  @media @bw1660 {
-    padding-top: 111px;
-  }
+    @media @bw1660 {
+      padding-top: 111px;
+    }
 
-  @media @bw768 {
-    padding-top: 70px;
+    @media @bw768 {
+      padding-top: 70px;
+    }
+    
+    &__main {
+      flex: 1 0 auto;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    &__page {
+      flex: 1 0 auto;
+    }
+    
+    &__footer {
+      flex: 0 0 auto;
+    }
   }
-  &__main {
-    flex: 1 0 auto;
-      display: flex;            
-    flex-direction: column;   
-  }
-  &__page {
-    flex: 1 0 auto;       
-  }
-  &__footer {
-    flex: 0 0 auto;
-  }
-}
 </style>

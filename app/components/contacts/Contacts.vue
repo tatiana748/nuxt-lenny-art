@@ -17,7 +17,9 @@
             <a href="#" class="contacts-item__info">hi@tagree.ru</a>
           </ContactsItem>
         </div>
-        <div class="contacts__map" id="js-contactsMap"></div>
+       <div class="contacts__map">
+          <TheMap />
+       </div>
       </div>
     </div>
   </section>
@@ -48,7 +50,7 @@
     &__map {
       width: calc(100% - 578px);
       min-height: 300px;
-      background-color: #ccc; /* Заглушка вместо карты */
+     
     }
   }
 </style>

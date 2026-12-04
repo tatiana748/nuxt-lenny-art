@@ -1,56 +1,33 @@
 <template>
-  <div class="home">
-    <MainHeader class="home__main-header" />
-    <Offers class="home__offers" />
-    <About class="home__about" />
-    <Upcoming class="home__upcoming" />
-    <Listing class="home__listing">
-      <ArticleCard 
-        v-for="(post, index) in posts" 
-        :key="index" 
-        :data="post" 
-        class="listing__article-card"
+  <div class="events">
+    <AppListing title="Мероприятия" class="events__listing">
+      <EventCard
+        v-for="(card, index) in list"
+        :key="index"
+        :data="card"
+        class="app-listing__card"
       />
-    </Listing>
-    <Contacts class="home__contacts" />
-    <Doit class="home__doit" />
+    </AppListing>
   </div>
 </template>
 
 <script setup>
-  const posts = ref([
-    {
-      img: "/images/Theatre.jpg",
-      alt: "театр",
-      datetime: "2022-11-26T00:00",
-      time: "26.11.2022",
-      title: "Фотосессия в стенах Театра драмы",
-      description: "Организовывая фотосессию для локального бренда одежды мы смогли воплотить все пожелания заказчика."
-    },
-    {
-      img: "/images/VR.jpg",
-      alt: "vr",
-      datetime: "2022-11-05T00:00",
-      time: "05.11.2022",
-      title: "Выставка VR в Томске",
-      description: "Клуб виртуальной реальности - это другие миры, яркие эмоции, новый опыт."
-    },
-    {
-      img: "/images/rockingRadio.jpg",
-      alt: "rocking radio",
-      datetime: "2022-11-01T00:00",
-      time: "01.11.2022",
-      title: "Rocking radio в заброшенном ангаре",
-      description: "15 электрогенераторов, километры проводов и пару тонн света."
-    }
-  ]);
+  const list = ref([]);
+  
+ 
+  const URL = `${useRequestURL().origin}/json/events.json`;
+
+  // Делаем SSR-запрос
+  const { data } = await useAsyncData(`events`, () => {
+    return $fetch(URL);
+  });
+  
+  if (data?.value) list.value = data.value;
 </script>
 
 <style lang="less">
-   .home {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    overflow-x: hidden;
+  .events {
+    padding-top: 50px;
+    padding-bottom: 50px;
   }
 </style>
